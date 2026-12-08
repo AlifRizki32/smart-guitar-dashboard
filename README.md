@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Smart Guitar Detector Dashboard
 
-## Getting Started
+Dashboard Next.js untuk menampilkan telemetri deteksi gitar dari Firebase Realtime Database. Tanpa konfigurasi Firebase, aplikasi tetap dapat dijalankan dalam mode demo menggunakan data contoh.
 
-First, run the development server:
+## Menjalankan secara lokal
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. Clone repository dan masuk ke direktorinya:
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+   ```bash
+   git clone https://github.com/AlifRizki32/smart-guitar-dashboard.git
+   cd smart-guitar-dashboard
+   ```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+2. Pasang dependensi dan siapkan konfigurasi lokal:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   ```bash
+   npm ci
+   cp .env.example .env.local
+   ```
 
-## Learn More
+3. Untuk menghubungkan Firebase, isi variabel `NEXT_PUBLIC_FIREBASE_*` di `.env.local` dari konfigurasi aplikasi web Firebase milik Anda:
 
-To learn more about Next.js, take a look at the following resources:
+   | Variabel | Nilai dari Firebase |
+   | --- | --- |
+   | `NEXT_PUBLIC_FIREBASE_API_KEY` | API key aplikasi web |
+   | `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN` | Auth domain |
+   | `NEXT_PUBLIC_FIREBASE_DATABASE_URL` | URL Realtime Database |
+   | `NEXT_PUBLIC_FIREBASE_PROJECT_ID` | Project ID |
+   | `NEXT_PUBLIC_FIREBASE_APP_ID` | App ID |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   Jika belum memiliki Firebase, biarkan nilai kosong untuk menggunakan mode demo. Dashboard membaca data pada path `/guitar_data` dengan bentuk seperti berikut:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   ```json
+   {
+     "chord": "C Major",
+     "freq": 261.63,
+     "rawNote": "E4",
+     "buffer": ["C", "E", "G"]
+   }
+   ```
 
-## Deploy on Vercel
+4. Jalankan server pengembangan:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+   ```bash
+   npm run dev
+   ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+   Buka [http://localhost:3000](http://localhost:3000).
+
+Untuk memeriksa build produksi, jalankan `npm run build`, lalu `npm run start`.
+
+## Keamanan konfigurasi Firebase
+
+File `.env.local` bersifat lokal dan tidak boleh di-commit. Nilai dengan awalan `NEXT_PUBLIC_` akan disertakan dalam bundle browser, jadi API key Firebase bukan rahasia server-side. Batasi API key sesuai kebutuhan dan atur Firebase Realtime Database Security Rules agar hanya pengguna yang berwenang dapat mengakses data; jangan membuka akses database hanya demi menghubungkan dashboard.
+
